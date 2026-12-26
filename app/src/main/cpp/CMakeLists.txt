@@ -1,16 +1,13 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(recorder_core)
 
-# ---- Shared first-party libraries (T30): ONE checkout of each, next to the apps, never a per-app copy.
-# Override any of them with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=... -DVKC_DIR=...
-get_filename_component(MINERVARR_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../.." ABSOLUTE)
-set(VK_CANVAS_DIR   "${MINERVARR_ROOT}/src_VkCanvasLbLaw"   CACHE PATH "src_VkCanvasLbLaw checkout (shared)")
-set(FONT_ENGINE_DIR "${MINERVARR_ROOT}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine checkout (shared)")
-set(VKC_DIR         "${MINERVARR_ROOT}/src_VkCompute"        CACHE PATH "src_VkCompute checkout (shared, optional)")
+# ---- Libraries bundled as submodules of this repository: src_VkCanvasLbLaw (it nests src_VulkanFontEngine).
+# Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
+get_filename_component(PLATFORM_REPO "${CMAKE_CURRENT_LIST_DIR}/../../../.." ABSOLUTE)
+set(VK_CANVAS_DIR   "${PLATFORM_REPO}/src_VkCanvasLbLaw" CACHE PATH "src_VkCanvasLbLaw submodule")
+set(FONT_ENGINE_DIR "${VK_CANVAS_DIR}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine (nested in the canvas)")
 
-# app/src/main/cpp is four levels under this repository (src_android_AudioRecorder).
-# The essential code is its submodule src_AudioRecorder, which bundles src_AudioEngine.
-set(PLATFORM_REPO ${CMAKE_CURRENT_SOURCE_DIR}/../../../..)
+# The essential code is the submodule src_AudioRecorder, which bundles src_AudioEngine.
 set(REPO ${PLATFORM_REPO}/src_AudioRecorder)
 set(AE_ROOT ${REPO}/src_AudioEngine)
 set(APP_SHELL_DIR ${VK_CANVAS_DIR}/app_shell)   # part of the framework now

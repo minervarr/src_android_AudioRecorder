@@ -1,7 +1,7 @@
 #include "recorder_view.hh"
 #include "plat.hh"
 
-#include "os/android_host.hh"
+#include "android_host.hh"
 
 #include <android_native_app_glue.h>
 
