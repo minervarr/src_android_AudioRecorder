@@ -3,3 +3,23 @@
 compile_commands.json
 .cache/
 .clangd
+
+# Android / Gradle build output and secrets
+*.apk
+*.aab
+*.dex
+*.class
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+keystore.properties
+.externalNativeBuild
+.cxx/
+app/src/main/assets/shaders/
+captures/
+__pycache__/
+*.pyc
