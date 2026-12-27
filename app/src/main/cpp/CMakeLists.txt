@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(recorder_core)
 
-# ---- Libraries bundled as submodules of this repository: src_VkCanvasLbLaw (it nests src_VulkanFontEngine).
+# ---- Libraries bundled as submodules of this repository: src_VulkanCanvas (it nests src_VulkanFontEngine).
 # Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
 get_filename_component(PLATFORM_REPO "${CMAKE_CURRENT_LIST_DIR}/../../../.." ABSOLUTE)
-set(VK_CANVAS_DIR   "${PLATFORM_REPO}/src_VkCanvasLbLaw" CACHE PATH "src_VkCanvasLbLaw submodule")
+set(VK_CANVAS_DIR   "${PLATFORM_REPO}/src_VulkanCanvas" CACHE PATH "src_VulkanCanvas submodule")
 set(FONT_ENGINE_DIR "${VK_CANVAS_DIR}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine (nested in the canvas)")
 
 # The essential code is the submodule src_AudioRecorder, which bundles src_AudioEngine.
@@ -25,7 +25,7 @@ add_subdirectory(${AE_ROOT} ${CMAKE_BINARY_DIR}/audio_engine)
 add_subdirectory(${VK_CANVAS_DIR} ${CMAKE_BINARY_DIR}/vk_canvas_core)
 add_subdirectory(${APP_SHELL_DIR} ${CMAKE_BINARY_DIR}/app_shell)
 # The Android glue (platform window/surface, app_shell Host) is this repository's own working copy, glue/
-# (copied from test_VkCanvasLbLaw/glue/android; recipe in doc_VkCanvasLbLaw/recipes/RECIPE_ANDROID.tex).
+# (copied from test_VulkanCanvas/glue/android; recipe in doc_VulkanCanvas/recipes/RECIPE_ANDROID.tex).
 set(GLUE ${PLATFORM_REPO}/glue)
 add_subdirectory(${GLUE}/app_shell ${CMAKE_BINARY_DIR}/app_shell_android)
 

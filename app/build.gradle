@@ -62,7 +62,7 @@ android {
 
     sourceSets {
         main.assets.srcDirs += "${buildDir}/generated/recorder_assets"
-        // Java half of the app_shell glue (copy of test_VkCanvasLbLaw/glue/android/app_shell/java)
+        // Java half of the app_shell glue (copy of test_VulkanCanvas/glue/android/app_shell/java)
         main.java.srcDirs += "${rootDir}/glue/app_shell/java"
     }
 
